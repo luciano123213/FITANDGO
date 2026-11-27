@@ -1,0 +1,231 @@
+/* Softer controls and surfaces throughout FIT&GO. */
+.btn,.cart-button,.catalog-toggle,.detail-add,.dock{border-radius:999px}
+.menu-toggle,.ticket-close,.dialog-close,.product-add,.qty button{border-radius:14px}
+.cats button{border-radius:999px}
+.search,.catalog-bar,.field input,.field select,.field textarea,.detail-flavor select{border-radius:14px}
+.category-tile,.promo-card,.product-visual,.product-dialog,.map-label{border-radius:20px}
+.product-dialog{overflow:auto}
+.ticket{border-radius:24px 0 0 24px}
+
+/* Illuminated red destination panel, with clear contact rows. */
+.footer{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 5% 2%,#274bb3 0,transparent 45%),radial-gradient(ellipse at 100% 100%,#1c347e 0,transparent 48%),#101d54}
+.location-copy{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 15% 10%,#bd1730 0,transparent 55%),radial-gradient(ellipse at 90% 95%,#a20e26 0,transparent 55%),#880b20}
+.location h2 em{color:#fff}
+.location-intro{color:#fff}
+.location-actions .btn-red{background:#101d54}
+.location-actions .btn-red:hover{background:#172b73}
+.location-actions a:focus-visible{outline-color:#fff}
+.location h2{max-width:690px}
+.location-intro{max-width:560px;line-height:1.55}
+.location-details{grid-template-columns:1fr;border:0;padding:0;gap:10px;max-width:620px;margin-top:28px}
+.location-detail{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:16px;padding:14px 18px;border:1px solid #ffffff26;border-radius:18px;background:#ffffff0d}
+.location-icon{width:52px;height:52px;padding:13px;border-radius:16px;background:#101d54;color:#fff;box-shadow:0 7px 18px #070d2e35}
+.location-details span{font-size:.85rem;color:#fff;letter-spacing:.1em}
+.location-details p{margin-top:5px;font-size:clamp(1.1rem,1.2vw,1.35rem);line-height:1.35;font-weight:600;color:#fff}
+.location-actions{gap:12px;margin-top:25px}.location-actions .btn{min-height:54px}
+.map-label{box-shadow:0 14px 32px #0a173b45;padding:20px 25px}
+@media(max-width:900px){.location-details{gap:9px}.location-detail{padding:12px 14px}}
+@media(max-width:650px){.location-copy{padding:55px 18px}.location-details{margin-top:24px}.location-detail{grid-template-columns:46px minmax(0,1fr);gap:13px;padding:12px 14px}.location-icon{width:46px;height:46px;padding:11px;border-radius:14px}.location-details p{font-size:1.05rem}.location-actions .btn{width:100%}.map-label{border-radius:16px}.ticket{border-radius:20px 0 0 20px}}
+
+/* A moving ribbon with reversible benefit cards. */
+.offers-ribbon{position:relative;isolation:isolate;padding:46px 0 48px;background:var(--red);overflow:hidden}
+.offers-ribbon::before{content:"";position:absolute;z-index:-1;inset:-30% -10%;background:radial-gradient(ellipse 36% 85% at 50% 50%,#ffffff1c,transparent 72%);animation:offers-fabric 6s ease-in-out infinite alternate;pointer-events:none}
+.offers-viewport{overflow:hidden;padding:8px 0}
+.offers-track,.offers-group{display:flex;width:max-content;gap:18px}
+.offers-track{animation:offers-move 48s linear infinite}
+.offers-group{padding-right:0}
+.offer-card{width:360px;height:220px;flex:none;padding:0;border:0;border-radius:20px;background:transparent;text-align:left;perspective:1100px;color:var(--navy)}
+.offer-card-inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.offer-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:24px 26px;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 22px #66000833}
+.offer-front{background:#fff}.offer-online{background:#101d54;color:#fff}.offer-gym{background:#fce5df}
+.offer-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.09em;color:var(--red)}.offer-online .offer-eyebrow{color:#ffa5a1}
+.offer-face strong{font:800 3.2rem/.88 var(--display);margin:20px 0 8px}.offer-online strong{font-size:4.7rem}.offer-face>span:not(.offer-eyebrow){font-size:.9rem;line-height:1.35}.offer-face small{margin-top:auto;font-size:.75rem;font-weight:700;opacity:.8}
+.offer-back{background:#fff;color:#101d54;transform:rotateY(180deg)}.offer-back strong{font-size:2.4rem;margin:14px 0 10px}.offer-back>span:not(.offer-eyebrow){max-width:290px}
+.offer-card[aria-pressed=true] .offer-card-inner{transform:rotateY(180deg)}
+@media(hover:hover){.offer-card:hover .offer-card-inner{transform:rotateY(180deg)}.offers-ribbon:hover .offers-track{animation-play-state:paused}}
+.offers-ribbon:focus-within .offers-track,.offers-ribbon.has-open-card .offers-track,.offers-ribbon.is-paused .offers-track{animation-play-state:paused}
+.offers-pause{display:block;margin:18px auto 0;padding:8px 14px;border:1px solid #ffffff9c;border-radius:999px;background:transparent;color:#fff;font-size:.75rem;font-weight:700}.offers-pause:hover{background:#fff;color:#a81720}.offers-pause:focus-visible,.offer-card:focus-visible{outline-color:#101d54}
+@keyframes offers-move{to{transform:translateX(calc(-50% - 9px))}}@keyframes offers-fabric{from{transform:translateX(-12%) skewY(-1deg)}to{transform:translateX(12%) skewY(1deg)}}
+@media(max-width:650px){.offers-ribbon{padding:34px 0}.offer-card{width:285px;height:205px}.offer-face{padding:20px}.offer-face strong{font-size:2.8rem}.offer-online strong{font-size:4rem}.offer-back strong{font-size:2.1rem}}
+@media(prefers-reduced-motion:reduce){.offers-track,.offers-ribbon::before{animation:none}.offers-viewport{overflow-x:auto}.offer-card-inner{transition:none}}
+
+/* Curved fabric spans the seam; cards float without changing size. */
+.offers-ribbon{background:linear-gradient(to bottom,#182b70 0 50%,#f5f6fa 50% 100%);padding:64px 0;overflow:hidden}
+.offers-ribbon::before{display:none}
+.offers-fabric-svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 12px 12px #070d2f55)}
+.offers-track{animation-duration:26s}
+.offer-card{transform-origin:center}
+.offer-card:nth-child(2n){animation-delay:-2.5s}.offer-card:nth-child(4n){animation-delay:-1.2s}
+@keyframes offer-float{0%{transform:translateY(-6px) rotate(-.6deg)}100%{transform:translateY(6px) rotate(.6deg)}}
+@media(hover:hover){.offers-ribbon:hover .offer-card{animation-play-state:paused}}
+.offers-ribbon:focus-within .offer-card,.offers-ribbon.has-open-card .offer-card{animation-play-state:paused}
+@media(max-width:650px){.offers-ribbon{padding:58px 0}}
+@media(prefers-reduced-motion:reduce){.offer-card{animation:none}.offers-track{animation:none}}
+
+/* Compact brand signature. */
+.footer{padding:36px 0;color:#fff;text-align:center}
+.footer-content{display:flex;flex-direction:column;align-items:center;gap:12px}
+.footer-brand{display:inline-block;font-size:3.5rem}
+.footer-content p{font-size:.9rem;color:#d8def1}
+@media(max-width:650px){.footer{padding:32px 0 90px}.footer-brand{font-size:3rem}}
+
+/* Place the ribbon directly over the boundary of its neighboring sections. */
+.category-intro{padding-bottom:220px}
+.offers-ribbon{height:0;min-height:0;padding:0;margin:0;overflow:visible;background:transparent;z-index:5}
+.offers-fabric-svg{inset:auto 0 auto 0;top:-190px;width:100%;height:380px;pointer-events:none}
+.offers-viewport{position:absolute;top:-118px;left:0;width:100%;padding:8px 0;overflow-x:hidden;overflow-y:visible}
+.catalog.section-pad{padding-top:220px}
+@media(max-width:650px){.category-intro{padding-bottom:185px}.offers-ribbon{padding:0}.offers-fabric-svg{top:-170px;height:340px}.offers-viewport{top:-111px}.catalog.section-pad{padding-top:190px}}
+@media(prefers-reduced-motion:reduce){.offers-viewport{overflow-x:auto}}
+
+/* Encabezado y portada */
+.announcement{background:repeating-linear-gradient(120deg,transparent 0 74px,rgba(255,255,255,.035) 75px 76px),radial-gradient(circle at 90% 12%,transparent 0 75px,rgba(255,255,255,.08) 76px 77px,transparent 78px 100px,rgba(255,255,255,.05) 101px 102px,transparent 103px),radial-gradient(ellipse at 5% 2%,#274bb3 0,transparent 45%),radial-gradient(ellipse at 100% 100%,#1c347e 0,transparent 48%),#101d54;font-size:.85rem;font-weight:700;letter-spacing:.015em;line-height:1.35}
+.nav-links{gap:clamp(32px,3.2vw,58px);font-size:1.2rem;font-weight:700}
+.hero-content{padding:80px 0 105px}
+.hero-kicker{font-size:.88rem}
+.hero h1{font-size:clamp(6rem,12vw,12rem);margin:30px 0}
+.hero-copy{max-width:800px;font-size:clamp(1.2rem,1.5vw,1.5rem);font-weight:500}
+.hero-actions{gap:16px;margin-top:36px}
+.hero-actions .btn{min-height:66px;padding:16px 34px;font-size:1.2rem}
+@media(max-width:900px){.nav-links{gap:20px;font-size:1rem}}
+@media(max-width:650px){.announcement{font-size:.65rem;line-height:1.3;padding:8px 12px}.announcement span{margin:0 4px}.hero-content{padding:75px 0 105px}.hero-kicker{font-size:.72rem}.hero h1{font-size:clamp(4.6rem,20vw,7rem);margin:26px 0}.hero-copy{max-width:340px;font-size:1.08rem}.hero-actions{gap:10px;margin-top:28px}.hero-actions .btn{min-height:54px;padding:13px 21px;font-size:1rem}}
+
+/* Brand blue with subtle directional light and depth. */
+.announcement{background:radial-gradient(ellipse at 18% 0,rgba(100,145,255,.28),transparent 45%),linear-gradient(105deg,#15349b 0%,var(--blue) 50%,#142f90 100%)}
+.cart-button{background:linear-gradient(130deg,#2854d1 0%,var(--blue) 58%,#15339c 100%);box-shadow:inset 0 1px 0 #ffffff35,0 5px 14px #102a8726}
+.cart-button:hover{background:linear-gradient(130deg,#3563df 0%,#2048c4 58%,#183ba9 100%)}
+.footer{background:radial-gradient(ellipse at 20% 0,rgba(104,151,255,.3),transparent 43%),radial-gradient(ellipse at 85% 110%,rgba(7,25,100,.42),transparent 48%),linear-gradient(110deg,#1737a2,var(--blue) 52%,#18379f)}
+
+/* A brighter red accent, with readable button labels. */
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red);color:#fff}
+
+/* White labels on saturated color surfaces. */
+.btn-whatsapp{background:#087d3c;border-color:#087d3c;color:#fff}
+.btn-whatsapp:hover{background:#066a33;border-color:#066a33;color:#fff}
+.detail-add{background:var(--red);color:#fff}
+.detail-add:hover{background:var(--red)}
+.category-tile-amino{background:#365fab;color:#fff}
+.category-tile-health{background:#527c20;color:#fff}
+.category-tile-snacks{background:#a44b16;color:#fff}
+
+/* Keep the brand red consistent while preserving interaction feedback. */
+.btn-red:hover,.detail-add:hover{filter:brightness(.86)}
+
+/* Shared wind-lit fabric surface behind the offer cards. */
+.offers-cloth-canvas{position:absolute;top:-190px;left:0;width:100%;height:380px;z-index:-1;pointer-events:none;filter:drop-shadow(0 10px 8px rgba(4,10,35,.28))}
+.offers-ribbon.has-canvas .offers-fabric-svg{visibility:hidden}
+@media(max-width:650px){.offers-cloth-canvas{top:-170px;height:340px}}
+
+.ribbon-motion-toggle{position:absolute;z-index:6;right:12px;margin-top:48px;border:1px solid #101d54;background:#fff;color:#101d54;border-radius:999px;padding:7px 12px;font-size:.72rem;font-weight:700}
+.ribbon-motion-toggle:hover{background:#101d54;color:#fff}
+.ribbons-paused .flag-track,.ribbons-paused .flag-cloth,.ribbons-paused .flag-light,.ribbons-paused .offers-track,.ribbons-paused .offer-card{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ribbon-motion-toggle{display:none}}
+
+/* Benefit cards: clear category header and a more deliberate offer hierarchy. */
+.offer-card{height:232px;border-radius:18px;cursor:pointer;touch-action:manipulation}
+.offer-face{align-items:center;text-align:center;padding:24px 26px;border:1px solid #ffffff38;border-radius:18px;box-shadow:0 12px 24px #65001038;overflow:hidden}
+
+.offer-online{background:#101d54;color:#fff}.offer-gym{background:#fff0ea;color:#101d54}
+.offer-eyebrow{align-self:stretch;padding-bottom:13px;border-bottom:1px solid currentColor;font-size:.88rem;font-weight:800;letter-spacing:0;line-height:1.2;color:inherit}
+.offer-front .offer-eyebrow{color:#b50922;text-align:center;font-size:1.16rem;font-weight:900;text-wrap:balance}
+.offer-online .offer-eyebrow{color:#ff8585}
+.offer-face strong{position:relative;z-index:1;margin:20px 0 8px;font-size:3.05rem;line-height:.92;text-wrap:balance}
+.offer-front strong{align-self:stretch;text-align:center;font-family:var(--display);font-weight:800;letter-spacing:-.02em}.offer-online strong{font-size:4.5rem}
+.offer-face small{position:relative;z-index:1;margin-top:auto;font-size:.78rem;opacity:1;text-decoration:underline;text-underline-offset:3px}
+.offer-back strong{font-size:2.35rem;margin:16px 0 9px}
+.offer-card:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(hover:hover){.offer-card:hover .offer-card-inner{transform:none}.offer-card[aria-pressed=true]:hover .offer-card-inner{transform:rotateY(180deg)}.offer-card:hover .offer-front{box-shadow:0 14px 28px #65001066}}
+@media(max-width:650px){.offer-card{height:215px}.offer-face{padding:20px}.offer-face strong{font-size:2.7rem}.offer-online strong{font-size:3.9rem}.offer-back strong{font-size:2rem}}
+
+/* Give the map more room while keeping the contact panel compact. */
+@media(min-width:651px){
+  .location{grid-template-columns:minmax(0,40.5%) minmax(0,59.5%)}
+  .location-copy{padding-left:clamp(32px,6vw,100px);padding-right:clamp(24px,3vw,52px)}
+  .location h2{font-size:clamp(3.3rem,5vw,6rem)}
+}
+.location-actions .btn-whatsapp{min-height:62px;padding:16px 28px;gap:12px;font-size:1.04rem;box-shadow:0 8px 20px #050d2d40}
+.location-actions .btn-whatsapp svg{width:28px;height:28px}
+.location-actions .btn-whatsapp:hover{box-shadow:0 10px 24px #050d2d66}
+@media(max-width:650px){.location-actions .btn-whatsapp{min-height:60px}}
+.location-actions .btn-instagram{min-height:60px;padding:16px 25px;gap:10px;border:0;border-radius:999px;background:linear-gradient(115deg,#7b2cbf 0%,#c13584 38%,#e1306c 65%,#c44520 100%);color:#fff;font-size:1rem;box-shadow:0 8px 20px #050d2d40;opacity:1;-webkit-text-fill-color:#fff}
+
+/* Location and footer */
+.location-copy{background:radial-gradient(ellipse at 20% 0,rgba(104,151,255,.3),transparent 43%),radial-gradient(ellipse at 85% 110%,rgba(7,25,100,.42),transparent 48%),linear-gradient(110deg,#1737a2,var(--blue) 52%,#18379f)}
+.footer{background:#fff;color:var(--navy);padding:42px 0}
+.footer-brand{padding:22px 34px;border-radius:20px;background:var(--blue);box-shadow:0 12px 25px #101d5433;color:#fff}
+.footer a.footer-brand:hover{color:#fff;box-shadow:0 16px 30px #101d5450}
+.footer-content p{color:var(--navy)}
+@media(max-width:650px){.footer{padding:32px 0 90px}.footer-brand{padding:20px 28px}}
+.btn-instagram svg{width:26px;height:26px;flex:none}
+.btn-instagram:disabled{cursor:not-allowed}
+
+.location-actions .btn-gmail{min-height:60px;padding:16px 25px;gap:10px;border:0;border-radius:999px;background:#fff;color:#202124;font-size:1rem;box-shadow:0 8px 20px #050d2d40;cursor:not-allowed}
+.btn-gmail svg{width:26px;height:26px;flex:none;color:#c5221f}
+
+
+/* Visit information and map: balanced columns and consistent actions. */
+@media (min-width: 901px){
+  .location{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+.location-copy{padding:clamp(48px,6vw,88px);}
+.location h2{font-size:clamp(3.6rem,5vw,5.7rem)}
+.location-intro{font-size:1.05rem;max-width:520px}
+.location-details{display:grid;grid-template-columns:1fr;gap:0;max-width:none;margin-top:30px;padding:0;border:1px solid #ffffff55;border-radius:18px;overflow:hidden;background:#0d286f55}
+.location-detail{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border:0;border-radius:0;background:transparent}
+.location-detail + .location-detail{border-top:1px solid #ffffff40}
+.location-icon{width:48px;height:48px;padding:11px;border-radius:14px;background:#fff;color:var(--blue);box-shadow:none}
+.location-details span{font-size:.78rem;letter-spacing:.08em;color:#dbe4ff}
+.location-details p{font-size:1.08rem;line-height:1.4;font-weight:600}
+.location-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.location-actions .btn,.location-actions .btn-whatsapp,.location-actions .btn-instagram,.location-actions .btn-gmail{width:100%;min-width:0;min-height:58px;padding:12px 14px;font-family:var(--sans);font-size:1.05rem;line-height:1.2;text-align:center;box-shadow:none}
+.location-actions .btn svg{width:23px;height:23px;flex:none}
+.location-actions .btn-red:hover{background:#263e8e}
+.location-actions .btn:disabled{opacity:.72}
+.map-wrap{min-height:580px}
+.map-label{bottom:28px}
+@media(max-width:900px){
+  .location{grid-template-columns:1fr;min-height:0}
+  .location-copy{padding:58px max(24px,7vw)}
+  .map-wrap{min-height:420px}
+}
+@media(max-width:420px){
+  .location-copy{padding:48px 18px}
+  .location-detail{padding:16px 14px;gap:12px}
+  .location-details p{font-size:1rem}
+  .location-actions .btn,.location-actions .btn-whatsapp,.location-actions .btn-instagram,.location-actions .btn-gmail{font-size:1rem;padding:12px 8px}
+  .map-wrap{min-height:340px}
+}
+
+/* Location fills the viewport below the navigation, with more room for the map. */
+@media (min-width: 901px){
+  .location{grid-template-columns:minmax(0,38%) minmax(0,62%);min-height:calc(100svh - 78px)}
+  .location-copy{padding:clamp(28px,4vh,52px) clamp(30px,4vw,72px)}
+  .location h2{font-size:clamp(3.2rem,4.5vw,5.4rem)}
+  .location-intro{margin-top:16px}
+  .location-details{margin-top:20px}
+  .location-detail{padding:14px 18px}
+  .location-actions{margin-top:18px}
+  .map-wrap{min-height:100%}
+}
+
+/* Visit details and contact channels */
+.location-details{gap:10px;border:0;background:transparent;overflow:visible}
+.location-detail,.location-detail + .location-detail{border:1px solid #ffffff42;border-radius:16px;background:linear-gradient(110deg,#ffffff1c,#ffffff0b);padding:15px 18px}
+.location-icon{background:#fff;color:#1743c3;border-radius:13px}
+.location-details span{color:#fff;letter-spacing:.12em;font-weight:700}
+.location-details p{color:#fff}
+.location-actions .btn{border-radius:16px;gap:10px;transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease}
+.location-actions .btn-red{background:#d91532;color:#fff}
+.location-actions .btn-red:hover{background:#b70e29;box-shadow:0 8px 18px #07184d55;transform:translateY(-2px)}
+.location-actions .btn-whatsapp{background:#008b3b;color:#fff}
+.location-actions .btn-whatsapp:hover{background:#006e30;box-shadow:0 8px 18px #07184d55;transform:translateY(-2px)}
+.location-actions .btn-instagram:disabled{opacity:1;background:linear-gradient(115deg,#833ab4,#c13584 52%,#d62946);color:#fff;-webkit-text-fill-color:#fff}
+.location-actions .btn-gmail:disabled{opacity:1;background:#fff;color:#202124;border:1px solid #fff}
+.location-actions .btn:disabled span{display:grid;gap:2px}
+.location-actions .btn:disabled small{font-size:.63rem;font-weight:600;letter-spacing:.02em;line-height:1.1}
+.location-actions .btn:focus-visible{outline-color:#fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.location-actions .btn{transition:none}.location-actions .btn:hover{transform:none}}
+@media(max-width:420px){.location-detail,.location-detail + .location-detail{padding:14px}.location-actions .btn:disabled small{font-size:.6rem}}
+
+.location-actions .btn-instagram:disabled,.location-actions .btn-gmail:disabled{font-size:1.2rem}
